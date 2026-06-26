@@ -60,3 +60,12 @@ const typed = new Typed(".multiple-text", {
   backDelay: 1000,
   loop: true,
 });
+
+// ====== Ajuste do ScrollReveal para bater com suas classes HTML ======
+ScrollReveal().reveal(".inicio-content, .heading", { origin: "top" });
+ScrollReveal().reveal(
+  ".inicio-img, .serviços-container, .portfolio-box, .contato-info, .contato-formulario",
+  { origin: "bottom" },
+);
+ScrollReveal().reveal(".inicio-content h1, .sobre-img", { origin: "left" });
+ScrollReveal().reveal(".inicio-content p, .sobre-content", { origin: "right" });
