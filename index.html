@@ -139,70 +139,97 @@
     <section class="portfolio" id="projeto">
       <h2 class="heading">Projetos mais <span>recentes</span></h2>
 
-      <div class="portfolio-container">
-        <div class="portfolio-box">
-          <img src="Imagem/Projeto-01.png" alt="Projeto Venda de Carros" />
-          <div class="portfolio-layer">
-            <h4>Site venda de carros</h4>
-            <p>
-              Landing page moderna e responsiva desenvolvida para uma
-              concessionária de veículos.
-            </p>
-            <a
-              href="https://mthiagodev.github.io/landing-page-carros/"
-              target="_blank"
-            >
-              <i class="bx bx-link-external"></i>
-            </a>
+      <!-- Contêiner do Carrossel 3D -->
+      <div class="carousel-container">
+        <div class="carousel">
+          <!-- Card 1 -->
+          <div class="carousel-card" style="--i: 1">
+            <div class="card-image">
+              <img src="Imagem/Projeto-01.png" alt="Projeto Venda de Carros" />
+            </div>
+            <div class="card-content">
+              <h4>Site Venda de Carros</h4>
+              <p>Landing page moderna e responsiva para concessionária.</p>
+              <a
+                href="https://mthiagodev.github.io/landing-page-carros/"
+                target="_blank"
+                class="btn-card"
+                aria-label="Ver projeto Venda de Carros"
+              >
+                <i class="bx bx-link-external"></i> Ver Projeto
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="carousel-card" style="--i: 2">
+            <div class="card-image">
+              <img src="Imagem/Projeto-02.png" alt="Projeto Site Mario" />
+            </div>
+            <div class="card-content">
+              <h4>Site Mario</h4>
+              <p>Landing page de venda de ingressos com foco em UX.</p>
+              <a
+                href="https://mthiagodev.github.io/mario/"
+                target="_blank"
+                class="btn-card"
+                aria-label="Ver projeto Site Mario"
+              >
+                <i class="bx bx-link-external"></i> Ver Projeto
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="carousel-card" style="--i: 3">
+            <div class="card-image">
+              <img src="Imagem/Projeto-03.png" alt="Projeto Food Website" />
+            </div>
+            <div class="card-content">
+              <h4>Food Website</h4>
+              <p>Landing page responsiva para plataforma de delivery.</p>
+              <a
+                href="https://mthiagodev.github.io/Food-Website/"
+                target="_blank"
+                class="btn-card"
+                aria-label="Ver projeto Food Website"
+              >
+                <i class="bx bx-link-external"></i> Ver Projeto
+              </a>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="carousel-card" style="--i: 4">
+            <div class="card-image">
+              <img
+                src="Imagem/Projeto-04.png"
+                alt="Projeto Coffee Landing Page"
+              />
+            </div>
+            <div class="card-content">
+              <h4>Coffee Landing Page</h4>
+              <p>Landing page elegante desenvolvida para cafeteria gourmet.</p>
+              <a
+                href="https://mthiagodev.github.io/landing-page-coffe/"
+                target="_blank"
+                class="btn-card"
+                aria-label="Ver projeto Coffee Landing Page"
+              >
+                <i class="bx bx-link-external"></i> Ver Projeto
+              </a>
+            </div>
           </div>
         </div>
 
-        <div class="portfolio-box">
-          <img src="Imagem/Projeto-02.png" alt="Projeto Site Mario" />
-          <div class="portfolio-layer">
-            <h4>Site Mario</h4>
-            <p>
-              Landing page para venda de ingressos de cinema com foco em
-              experiência do usuário.
-            </p>
-            <a href="https://mthiagodev.github.io/mario/" target="_blank">
-              <i class="bx bx-link-external"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="portfolio-box">
-          <img src="Imagem/Projeto-03.png" alt="Projeto Food Website" />
-          <div class="portfolio-layer">
-            <h4>Food Website</h4>
-            <p>
-              Landing page responsiva para a FoodWeb, uma plataforma fictícia de
-              delivery.
-            </p>
-            <a
-              href="https://mthiagodev.github.io/Food-Website/"
-              target="_blank"
-            >
-              <i class="bx bx-link-external"></i>
-            </a>
-          </div>
-        </div>
-
-        <div class="portfolio-box">
-          <img src="Imagem/Projeto-04.png" alt="Projeto Coffee Landing Page" />
-          <div class="portfolio-layer">
-            <h4>Coffee Landing Page</h4>
-            <p>
-              Landing page elegante desenvolvida para uma cafeteria gourmet
-              moderna.
-            </p>
-            <a
-              href="https://mthiagodev.github.io/landing-page-coffe/"
-              target="_blank"
-            >
-              <i class="bx bx-link-external"></i>
-            </a>
-          </div>
+        <!-- Botões de Navegação -->
+        <div class="carousel-controls">
+          <button id="prev-btn" aria-label="Projeto anterior">
+            <i class="bx bx-chevron-left"></i>
+          </button>
+          <button id="next-btn" aria-label="Próximo projeto">
+            <i class="bx bx-chevron-right"></i>
+          </button>
         </div>
       </div>
     </section>

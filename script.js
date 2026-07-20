@@ -69,3 +69,47 @@ ScrollReveal().reveal(
 );
 ScrollReveal().reveal(".inicio-content h1, .sobre-img", { origin: "left" });
 ScrollReveal().reveal(".inicio-content p, .sobre-content", { origin: "right" });
+
+/* ====== CARROSSEL 3D LOGIC ====== */
+const carousel = document.querySelector(".carousel");
+const nextBtn = document.getElementById("next-btn");
+const prevBtn = document.getElementById("prev-btn");
+
+let currentAngle = 0;
+const angleStep = 90; // 360 graus / 4 cards = 90 graus por passo
+
+// Função para atualizar a rotação do carrossel
+function rotateCarousel() {
+  carousel.style.transform = `rotateY(${currentAngle}deg)`;
+}
+
+// Eventos de clique nas setas
+nextBtn.addEventListener("click", () => {
+  currentAngle -= angleStep;
+  rotateCarousel();
+});
+
+prevBtn.addEventListener("click", () => {
+  currentAngle += angleStep;
+  rotateCarousel();
+});
+
+// Autoplay (opcional - roda a cada 4 segundos)
+let autoRotate = setInterval(() => {
+  currentAngle -= angleStep;
+  rotateCarousel();
+}, 4000);
+
+// Pausa o autoplay se o usuário passar o mouse por cima
+const carouselContainer = document.querySelector(".carousel-container");
+
+carouselContainer.addEventListener("mouseenter", () => {
+  clearInterval(autoRotate);
+});
+
+carouselContainer.addEventListener("mouseleave", () => {
+  autoRotate = setInterval(() => {
+    currentAngle -= angleStep;
+    rotateCarousel();
+  }, 4000);
+});

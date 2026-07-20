@@ -245,79 +245,180 @@ span {
   margin-top: 1rem;
 }
 
-/* Seção Portfólio */
+/* ==================== CARROSSEL 3D DE PROJETOS ==================== */
 .portfolio {
   background: var(--second-bg-color);
-}
-
-.portfolio-container {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
-  gap: 2.5rem;
-}
-
-.portfolio-container .portfolio-box {
-  position: relative;
-  border-radius: 2rem;
-  box-shadow: 0 0 1rem var(--bg-color);
   overflow: hidden;
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10rem 9% 8rem; /* Padding mantido em relação ao padrão das outras seções */
 }
 
-.portfolio-box img {
+/* Espaçamento extra abaixo do título para não grudar */
+.portfolio .heading {
+  margin-bottom: 5rem;
+}
+
+/* Container do Carrossel com escala reduzida e perspectiva ajustada */
+.carousel-container {
+  position: relative;
   width: 100%;
-  transition: 0.5s ease;
+  max-width: 900px; /* Reduzido de 1100px para compactar na tela */
+  height: 360px; /* Reduzido de 450px para não estourar a altura */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 900px;
 }
 
-.portfolio-box:hover img {
-  transform: scale(1.1);
+/* Elemento pai que gira em 3D */
+.carousel {
+  position: relative;
+  width: 250px; /* Reduzido de 300px */
+  height: 320px; /* Reduzido de 380px */
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
-.portfolio-box .portfolio-layer {
+/* Estilização individual dos Cards */
+.carousel-card {
   position: absolute;
-  bottom: 0;
+  top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(rgba(0, 0, 0, 0.1), var(--main-color));
+  background: var(--card-bg);
+  border: 1px solid rgba(14, 239, 255, 0.2);
+  border-radius: 1.6rem;
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+
+  /* 
+     Ajuste do translateZ para 260px (antes era 320px): 
+     Traz os cards mais para perto do centro da roda 3D, diminuindo a área total ocupada.
+  */
+  transform: rotateY(calc((var(--i) - 1) * 90deg)) translateZ(260px);
+  backface-visibility: visible;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+}
+
+.carousel-card:hover {
+  border-color: var(--main-color);
+  box-shadow: 0 0 15px rgba(14, 239, 255, 0.35);
+}
+
+/* Imagem do Card com altura ajustada */
+.card-image {
+  width: 100%;
+  height: 140px; /* Reduzido de 180px */
+  border-radius: 1rem;
+  overflow: hidden;
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Conteúdo de Texto do Card */
+.card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  text-align: left;
+}
+
+.card-content h4 {
+  font-size: 1.6rem;
+  color: var(--text-color);
+}
+
+.card-content p {
+  font-size: 1.2rem;
+  color: #a0a5b0;
+  line-height: 1.3;
+}
+
+.btn-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--main-color);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-top: 0.3rem;
+  transition: color 0.3s ease;
+}
+
+.btn-card:hover {
+  color: #fff;
+}
+
+/* Botões laterais de navegação */
+.carousel-controls {
+  position: absolute;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  padding: 0 1rem;
+}
+
+.carousel-controls button {
+  pointer-events: auto;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: rgba(31, 36, 45, 0.85);
+  border: 1px solid var(--main-color);
+  color: var(--main-color);
+  font-size: 2.2rem;
   display: flex;
   justify-content: center;
   align-items: center;
-  flex-direction: column;
-  text-align: center;
-  padding: 0 4rem;
-  transform: translateY(100%);
-  transition: 0.5s ease;
+  cursor: pointer;
+  transition: 0.3s ease;
 }
 
-.portfolio-box:hover .portfolio-layer {
-  transform: translateY(0);
-}
-
-.portfolio-layer h4 {
-  font-size: 3rem;
+.carousel-controls button:hover {
+  background: var(--main-color);
   color: var(--second-bg-color);
+  box-shadow: 0 0 1rem var(--main-color);
 }
 
-.portfolio-layer p {
-  font-size: 1.6rem;
-  color: var(--second-bg-color);
-  margin: 0.3rem 0 1rem;
-}
+/* ==================== RESPONSIVIDADE (TABLETS E CELULARES) ==================== */
+@media (max-width: 768px) {
+  .portfolio .heading {
+    margin-bottom: 3.5rem;
+  }
 
-.portfolio-layer a {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  width: 5rem;
-  height: 5rem;
-  background: var(--text-color);
-  border-radius: 50%;
-}
+  .carousel-container {
+    height: 320px;
+  }
 
-.portfolio-layer a i {
-  font-size: 2rem;
-  color: var(--second-bg-color);
+  .carousel {
+    width: 210px;
+    height: 290px;
+  }
+
+  .carousel-card {
+    /* Raio 3D reduzido para mobile não cortar as pontas */
+    transform: rotateY(calc((var(--i) - 1) * 90deg)) translateZ(190px);
+  }
+
+  .card-image {
+    height: 120px;
+  }
 }
 
 /* ==================== ESTILIZAÇÃO DO MOCKUP DE CONTATO ==================== */
