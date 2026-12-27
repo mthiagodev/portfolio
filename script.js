@@ -45,6 +45,11 @@ ScrollReveal({
   delay: 200,
 });
 
+sr.reveal(
+  ".inicio-img, .servicos-container, .vitrine-card, .contato-info, .contato-formulario",
+  { origin: "bottom", interval: 150 },
+);
+
 ScrollReveal().reveal(".home-content, .heading", { origin: "top" });
 ScrollReveal().reveal(
   ".home-img, .serviços-container, .portfolio-box, .contato form",
